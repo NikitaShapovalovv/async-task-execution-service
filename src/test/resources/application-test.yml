@@ -1,0 +1,13 @@
+spring:
+  task:
+    scheduling:
+      enabled: false
+  kafka:
+    listener:
+      auto-startup: false
+app:
+  task:
+    schedulers-enabled: false
+    dispatch-delay-ms: 10_000
+    recovery-delay-ms: 60_000
+    failed-retry-delay-ms: 60_000
