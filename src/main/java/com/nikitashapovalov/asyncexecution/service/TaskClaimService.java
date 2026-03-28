@@ -3,6 +3,8 @@ package com.nikitashapovalov.asyncexecution.service;
 import com.nikitashapovalov.asyncexecution.entity.TaskEntity;
 import com.nikitashapovalov.asyncexecution.enums.TaskStatus;
 import com.nikitashapovalov.asyncexecution.repository.TaskRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,6 +14,8 @@ import java.util.UUID;
 
 @Service
 public class TaskClaimService {
+    private static final Logger log = LoggerFactory.getLogger(TaskClaimService.class);
+
     private final TaskRepository taskRepository;
 
     public TaskClaimService(TaskRepository taskRepository) {
@@ -27,6 +31,7 @@ public class TaskClaimService {
         if (idOpt.isEmpty()) {
             return Optional.empty();
         }
+        log.info("Worker {} claiming task {}", workerId, idOpt.get());
         TaskEntity task = taskRepository.findById(idOpt.get()).orElseThrow();
         Instant now = Instant.now();
         task.setStatus(TaskStatus.IN_PROGRESS);

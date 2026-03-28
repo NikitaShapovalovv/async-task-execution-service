@@ -1,9 +1,11 @@
 package com.nikitashapovalov.asyncexecution.integration;
 
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.PostgreSQLContainer;
 
+@Import(IntegrationTestInfraConfig.class)
 abstract class AbstractPostgresIntegrationTest {
 
     private static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16-alpine");

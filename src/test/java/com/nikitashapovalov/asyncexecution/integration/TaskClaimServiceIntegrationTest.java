@@ -40,6 +40,8 @@ class TaskClaimServiceIntegrationTest extends AbstractPostgresIntegrationTest {
         var claimed = taskClaimService.claimNext("worker-A");
 
         assertThat(claimed).isPresent();
+        assertThat(claimed.get().getId()).as("claim must target the row inserted in this test (no other NEW tasks ahead in queue)")
+                .isEqualTo(task.getId());
         TaskEntity fromDb = taskRepository.findById(task.getId()).orElseThrow();
         assertThat(fromDb.getStatus()).isEqualTo(TaskStatus.IN_PROGRESS);
         assertThat(fromDb.getWorkerId()).isEqualTo("worker-A");
